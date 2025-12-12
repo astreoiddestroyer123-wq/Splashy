@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oatmeal Raisin Cookies</title>
+    <style>
+        body { margin:0; font-family: Arial, sans-serif; background: linear-gradient(135deg, #ffecd2, #fcb69f); color: #3a2e24; }
+        header { padding: 40px; text-align: center; background: linear-gradient(90deg, #ffe3c3, #ffd4a3); box-shadow: 0 4px 10px rgba(0,0,0,0.1); animation: slideDown 1s ease-out; }
+        h1 { font-size: 48px; margin: 0; }
+        .container { max-width: 900px; margin: 40px auto; background: rgba(255,255,255,0.95); padding: 40px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.25); animation: fadeIn 1.2s ease-out; }
+        h2 { font-size: 36px; margin-top: 0; }
+        ul, ol { font-size: 22px; line-height: 1.8; }
+        a { text-decoration: none; color: #8b4513; font-weight: bold; }
+        a:hover { color: #a85a2c; transition: color 0.4s ease; }
+        .footer { text-align: center; margin-top: 50px; padding: 20px; font-size: 20px; opacity: 0.9; }
+        .recipe-card { margin-bottom: 40px; padding: 35px; background: #ffffff; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); cursor: pointer; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+        .recipe-card:hover { transform: scale(1.07); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+        .recipe-hover-preview { position: absolute; inset: 8px; background: #ffffff; border-radius: 12px; padding: 25px; box-shadow: 0 12px 35px rgba(0,0,0,0.1); animation: fadeIn 0.4s ease-out; z-index: 10; font-size: 20px; line-height: 1.9; overflow: visible; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Oatmeal Raisin Cookies</h1>
+    </header>
+
+    <div class="container">
+        <h2>Oatmeal Raisin Cookie Recipe</h2>
+        <div class="recipe-card" data-title="Oatmeal Raisin Cookies" data-description="Soft and chewy oatmeal raisin cookies." data-ingredients="1 cup butter|1 cup brown sugar|1/2 cup white sugar|2 eggs|1 tsp vanilla|1.5 cups flour|1 tsp baking soda|1 tsp cinnamon|1/2 tsp salt|3 cups oats|1 cup raisins" data-instructions="Preheat oven to 350°F|Cream butter and sugars|Add eggs and vanilla|Mix dry ingredients|Combine wet and dry|Fold in oats and raisins|Scoop onto baking sheet|Bake 10–12 min">
+            <img src="oatmeal.jpg" alt="Oatmeal Raisin Cookies" style="width:100%; border-radius:15px; margin-top:15px;">
+        </div>
+    </div>
+
+    <div class="footer">© 2025 Cookie Tutorial Site</div>
+
+    <script>
+        const card = document.querySelector('.recipe-card');
+        card.addEventListener('mouseenter', () => {
+            if (!card.querySelector('.recipe-hover-preview')) {
+                const preview = document.createElement('div');
+                preview.className = 'recipe-hover-preview';
+                const title = card.dataset.title;
+                const desc = card.dataset.description;
+                const ing = card.dataset.ingredients.split('|').map(i => `<li>${i}</li>`).join('');
+                const steps = card.dataset.instructions.split('|').map(i => `<li>${i}</li>`).join('');
+                preview.innerHTML = `<strong style='font-size:24px;'>${title}</strong><p style='font-size:20px;'>${desc}</p><strong>Ingredients:</strong><ul>${ing}</ul><strong>Steps:</strong><ol>${steps}</ol>`;
+                card.appendChild(preview);
+            }
+        });
+
+        card.addEventListener('mouseleave', () => {
+            const preview = card.querySelector('.recipe-hover-preview');
+            if (preview) preview.remove();
+        });
+    </script>
+</body>
+</html>
